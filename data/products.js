@@ -14,7 +14,7 @@ export function getProduct(productId)
         return matchingProduct;
 }
 
-class Product
+class Product // Parent
 {
   id;
   image;
@@ -40,7 +40,31 @@ class Product
   {
     return `$${(formatCurrency(this.priceCents))}`;
   }
+
+  extraInfoHTML()
+  {
+    return '';
+  }
 }
+
+class Clothing extends Product //inheritance  (child)
+{
+  sizeChartLink;
+
+  constructor(productDetails)
+  {
+    super(productDetails  );
+    this.sizeChartLink = productDetails.sizeChartLink;
+  }
+
+  extraInfoHTML()
+  {
+    return `
+       <a href="${this.sizeChartLink}" target="_blank">Size Chart</a>
+    `
+  }
+}
+
 
 export const products = [
   {
@@ -86,7 +110,7 @@ export const products = [
       "apparel",
       "mens"
     ],
-    type: "clothing",
+    type: "clothing", // Descriminator property to identify which product belongs to clothing class
     sizeChartLink: "images/clothing-size-chart.png"
   },
   {
@@ -703,5 +727,9 @@ export const products = [
   }
 ].map( (productDetails) =>
 {
+  if(productDetails.type==='clothing')
+  {
+    return new Clothing(productDetails);
+  }
   return new Product(productDetails);
 });
