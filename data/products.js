@@ -65,6 +65,43 @@ class Clothing extends Product //inheritance  (child)
   }
 }
 
+/*
+//Inbuilt class
+const date = new Date();
+console.log(date);
+
+console.log(date.toLocaleTimeString()); // current time
+
+originally in js this = window
+when they released js modules it is undefined
+
+console.log(this); //undefined
+
+const object2 = {
+  a:2,
+  b:this.a // typical error
+};
+
+# Arrow function do not change the value of this #
+
+
+function logThis()
+{
+  console.log(this);//undefined
+}
+logThis();//undefined
+logThis.call('hello'); // we can the value to this whatever we want -> hello
+
+this //undefined outside this value given to inside arrow function this value
+const object3 = {
+  method: () =>
+  {
+    console.log(this); // undefined
+  }
+};
+object3.method(); // undefined;
+
+*/
 
 export const products = [
   {
