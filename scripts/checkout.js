@@ -8,15 +8,24 @@ import { loadCart } from "../data/cart.js";
 
 async function loadPage()
 {
-  await loadProductsFetch();
+  try{
+    //throw 'error1';
+      await loadProductsFetch();
 
-  await new Promise((resolve)=>
-  {
-    loadCart(()=>
+      const value = await new Promise((resolve,reject)=>
+      {
+        //throw 'error1'; reject is the funtion
+        loadCart(()=>
+        {
+          //reject('error1');
+          resolve();
+        });
+      });
+    }
+    catch(error)
     {
-      resolve();
-    });
-  });
+      console.log('unexpected error. Please try again later.');
+    }
 
   renderOrderSummary();
   renderPaymentSummary();
@@ -26,6 +35,8 @@ loadPage();
 
 /*
 Promise.all([
+
+
   loadProductsFetch(),
   new Promise((resolve)=>
   {
