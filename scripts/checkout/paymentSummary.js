@@ -27,6 +27,13 @@ export function renderPaymentSummary()
 
   const totalCents = totalBeforeTaxCents + taxCents;
 
+  let cartQuantityItem = 0;
+
+  cart.forEach((cartItem)=>
+  {
+    cartQuantityItem += cartItem.quantity;
+  });
+
 
   const paymentSummaryHTML =
   `
@@ -35,7 +42,7 @@ export function renderPaymentSummary()
   </div>
 
   <div class="payment-summary-row">
-    <div>Items (3):</div>
+    <div>Items (${cartQuantityItem}) :</div>
     <div class="payment-summary-money">
     $${formatCurrency(productPriceCents)}
     </div>

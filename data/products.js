@@ -21,6 +21,7 @@ class Product // Parent
   name;
   rating;
   priceCents;
+  keywords;
 
   constructor(productDetails)
   {
@@ -29,6 +30,7 @@ class Product // Parent
     this.name = productDetails.name;
     this.rating = productDetails.rating;
     this.priceCents = productDetails.priceCents;
+    this.keywords = productDetails.keywords;
   }
 
   getStarsUrl()
